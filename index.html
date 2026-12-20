@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>My ENT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== My ENT : Splash / Home / Chapters / Diseases / Detail ===== -->
+<div id="ent-app">
+
+  <!-- ===== SPLASH VIEW (front page) ===== -->
+  <div class="ent-view ent-active" id="ent-view-splash">
+
+    <div class="ent-search-wrap ent-splash-search">
+      <div class="ent-search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6E6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="entSplashSearchInput" type="text" placeholder="Chapter / Disease Search" autocomplete="off" oninput="entHandleSearchInput('entSplashSearchInput','entSplashClearBtn','entSplashSearchResults')" onfocus="entShowSearchHistory('entSplashSearchInput','entSplashClearBtn','entSplashSearchResults')">
+        <button class="ent-search-clear" id="entSplashClearBtn" onclick="entClearSearchBox('entSplashSearchInput','entSplashClearBtn','entSplashSearchResults')">✕</button>
+      </div>
+      <div class="ent-search-results" id="entSplashSearchResults"></div>
+    </div>
+
+   <div class="ent-splash-center">
+     <div class="ent-logo-mark ent-logo-mark-lg">
+  <img src="logo3.jpg" alt="My ENT logo">
+</div>
+      <div class="ent-splash-name">My ENT</div>
+      <div class="ent-splash-by">by</div>
+      <div class="ent-splash-author">Dr. Md. Mostafizur Rahman</div>
+
+      <button class="ent-start-btn" id="entStartBtn" onclick="entGoToHomeFromSplash()">START</button>
+      <button class="ent-continue-btn" id="entContinueBtn" onclick="entContinueLastRead()" style="display:none;">
+      Continue reading: <span id="entContinueLabel"></span></button>
+    </div>
+
+    <div class="ent-footer">My ENT · for educational use</div>
+
+    <button class="ent-info-btn" id="entInfoBtn" aria-label="Info" onclick="entToggleInfo(true)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="0.9" fill="#16504C" stroke="none"/></svg>
+    </button>
+  </div>
+
+  <!-- ===== INFO MODAL ===== -->
+  <div class="ent-modal-overlay" id="entInfoOverlay" onclick="if(event.target===this) entToggleInfo(false)">
+    <div class="ent-modal-box">
+      <div class="ent-modal-header">
+        <div class="ent-modal-title">Preface</div>
+        <button class="ent-modal-close" id="entInfoClose" onclick="entToggleInfo(false)">✕</button>
+      </div>
+      <div class="ent-modal-body">
+        Assalamu Alaikum,<br>Welcome to <b>My ENT</b><br>This app has been designed and developed for undergraduate MBBS students. It may also be useful for interns & postgraduate trainees. It aims to provide essential knowledge of Ear, Nose, Throat, and Neck diseases in a clear, concise, and well-organized manner, without going into unnecessary detail.<br>Use the <b>search bar</b> to quickly find any chapter or disease. You can also add your own <b>notes</b> within the description of each disease.<br>The app covers only the important diseases and topics relevant to the MBBS curriculum.<br>The content has been compiled from various authentic ENT textbooks and is enriched by my 26 years of experience in the field of ENT.<br>Wishing you all the best in your studies.
+        <br><br> Dr. Md. Mostafizur Rahman
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HOME VIEW (Ear / Nose / Throat / Neck) ===== -->
+  <div class="ent-view" id="ent-view-home">
+    <header class="ent-header">
+      <button class="ent-back-btn" onclick="entGoSplash()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="ent-logo-mark">
+  <img src="logo1.jpg" alt="My ENT logo">
+</div>
+      <div class="ent-brand-text">
+        <div class="ent-name">My ENT</div>
+      </div>
+    </header>
+
+    <div class="ent-search-wrap">
+      <div class="ent-search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6E6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="entSearchInput" type="text" placeholder="Chapter / Disease Search" autocomplete="off" oninput="entHandleSearchInput('entSearchInput','entClearBtn','entSearchResults')" onfocus="entShowSearchHistory('entSearchInput','entClearBtn','entSearchResults')">
+        <button class="ent-search-clear" id="entClearBtn" onclick="entClearSearchBox('entSearchInput','entClearBtn','entSearchResults')">✕</button>
+      </div>
+      <div class="ent-search-results" id="entSearchResults"></div>
+    </div>
+
+    <div class="ent-section-label">Browse by region</div>
+    <div class="ent-cat-grid" id="entCatGrid">
+      <!-- cards injected by js -->
+    </div>
+
+    <div class="ent-footer">My ENT · for educational use</div>
+  </div>
+
+  <!-- ===== CHAPTER LIST VIEW (chapters within a region) ===== -->
+  <div class="ent-view" id="ent-view-chapters">
+    <div class="ent-list-header">
+      <button class="ent-back-btn" onclick="entGoHome()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="ent-list-title" id="entChaptersTitle">Category</div>
+      <button class="ent-home-btn" onclick="entGoHome()" aria-label="Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+      </button>
+    </div>
+    <div class="ent-list-count" id="entChaptersCount"></div>
+    <div class="ent-disease-list" id="entChaptersList"></div>
+  </div>
+
+  <!-- ===== DISEASE LIST VIEW (diseases within a chapter) ===== -->
+  <div class="ent-view" id="ent-view-list">
+    <div class="ent-list-header">
+      <button class="ent-back-btn" onclick="entBackToChapters()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="ent-list-title" id="entListTitle">Chapter</div>
+      <button class="ent-home-btn" onclick="entGoHome()" aria-label="Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+      </button>
+    </div>
+    <div class="ent-list-count" id="entListCount"></div>
+    <div class="ent-disease-list" id="entDiseaseList"></div>
+  </div>
+
+  <!-- ===== DISEASE DETAIL VIEW ===== -->
+  <div class="ent-view" id="ent-view-detail">
+    <div class="ent-list-header">
+      <button class="ent-back-btn" onclick="entBackToDiseaseList()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+     <div class="ent-list-title" id="entDetailCrumb">Back</div>
+<button class="ent-home-btn" onclick="entGoHome()" aria-label="Home">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+</button>
+    </div>
+    <div class="ent-detail-body" id="entDetailBody">
+  <!-- filled by js -->
+</div>
+<button class="ent-float-btn ent-float-left" onclick="entScrollContent('top')" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+<button class="ent-float-btn ent-float-right" onclick="entScrollContent('bottom')" aria-label="Scroll to bottom">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+</button>
+<div id="entTermPopup" class="ent-term-popup" onclick="event.stopPropagation()"></div>
+<div class="ent-detail-bottombar">
+  <button class="ent-bottombar-btn" onclick="entBackToDiseaseList()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    <span>Back</span>
+  </button>
+  <button class="ent-bottombar-btn" onclick="entScrollToTop()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    <span>Up</span>
+  </button>
+  <button class="ent-bottombar-btn" onclick="entGoHome()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16504C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+    <span>Home</span>
+  </button>
+</div>
+    </div>
+
+<div class="ent-img-zoom-overlay" id="entImgZoomOverlay">
+  <div class="ent-img-zoom-hint">Two fingers zoom<br>Double tap to close </div>
+  <img id="entImgZoomTarget" src="" alt="">
+</div>
+  </div>
+
+</div>
+<script src="disease/ear_data.js"></script>
+<script src="disease/nose_data.js"></script>
+<script src="disease/throat_data.js"></script>
+<script src="disease/neck_data.js"></script>
+<script src="disease/operations.js"></script>
+<script src="disease/glossary.js"></script>
+<script src="disease/mcq_data.js"></script>
+<script src="disease/ospe_data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
