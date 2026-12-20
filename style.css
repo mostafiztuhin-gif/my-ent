@@ -149,7 +149,9 @@ body{
   cursor:pointer;
 }
 .ent-modal-body{
-  font-size:16px; line-height:1.6; color:var(--ent-ink);
+  font-size:16px; line-height:1.55; color:var(--ent-ink);
+  max-height:80vh;
+  max-height:80dvh;
 
   /* নতুন: লেখা বড় হলে শুধু এই অংশ স্ক্রল হবে */
   flex:1 1 auto;
@@ -157,6 +159,56 @@ body{
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
+}
+
+.ent-preface-card{
+  border-radius:12px;
+  padding:16px;
+  background:#f8fafc;
+  border-left:4px solid #134e4a;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+  line-height:1.55;
+}
+.ent-preface-card p{
+  margin:0 0 10px;
+}
+.ent-preface-card p:last-child{
+  margin-bottom:0;
+}
+.ent-preface-sign{
+  margin-top:14px !important;
+  font-weight:600;
+  color:#134e4a;
+}
+
+.ent-install-card{
+  background:#e6f4f1;
+  border-left:4px solid #0f766e;
+  border-radius:12px;
+  padding:16px;
+  margin-top:14px;
+  line-height:1.55;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+}
+.ent-install-title{
+  font-weight:700;
+  color:#0f766e;
+  margin-bottom:10px;
+}
+.ent-install-steps{
+  margin:0 0 10px;
+  padding-left:20px;
+}
+.ent-install-steps li{
+  margin-bottom:6px;
+}
+.ent-install-steps li:last-child{
+  margin-bottom:0;
+}
+.ent-install-note{
+  margin:0;
+  font-size:14.5px;
+  color:#134e4a;
 }
 
 /* ---------- Header (home view) ---------- */
