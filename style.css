@@ -149,7 +149,7 @@ body{
   cursor:pointer;
 }
 .ent-modal-body{
-  font-size:14.5px; line-height:1.7; color:var(--ent-ink);
+  font-size:16px; line-height:1.6; color:var(--ent-ink);
 
   /* নতুন: লেখা বড় হলে শুধু এই অংশ স্ক্রল হবে */
   flex:1 1 auto;
@@ -264,22 +264,22 @@ body{
   background:var(--ent-surface); display:flex; align-items:center; justify-content:center;
   cursor:pointer; flex:0 0 auto; margin-left:auto;
 }
-.ent-list-title{ font-size:20px; font-weight:700; font-family:Georgia,"Times New Roman",serif; color:var(--ent-teal-deep); flex:1; display:flex; align-items:center; gap:8px; }
+.ent-list-title{ font-size:23px; font-weight:700; line-height:1.25; font-family:Georgia,"Times New Roman",serif; color:var(--ent-teal-deep); flex:1; display:flex; align-items:center; gap:8px; }
 .ent-title-icon{ display:inline-flex; width:42px; height:42px; flex:0 0 auto; }
 .ent-title-icon img{ width:100%; height:100%; stroke:var(--ent-teal-deep); }
-.ent-list-count{ font-size:12.5px; color:var(--ent-ink-soft); padding:0 20px 16px 68px; margin-top:-6px; }
+.ent-list-count{ font-size:13.5px; color:var(--ent-ink-soft); padding:0 20px 16px 68px; margin-top:-6px; }
 
 /* ---------- Chapter / Disease list buttons (shared) ---------- */
 .ent-disease-list{ padding:0 20px 32px; display:flex; flex-direction:column; gap:10px; }
 .ent-disease-btn{
   display:flex; align-items:center; justify-content:space-between;
   background:var(--ent-surface); border:1px solid var(--ent-line); border-radius:14px;
-  padding:15px 16px; font-size:15px; color:var(--ent-ink); text-align:left;
+  padding:15px 16px; font-size:16.5px; line-height:1.4; color:var(--ent-ink); text-align:left;
   cursor:pointer; font-family:inherit;
 }
 .ent-disease-btn:active{ background:var(--ent-teal-tint); }
 .ent-disease-btn .ent-chev{ opacity:0.4; }
-.ent-disease-btn .ent-btn-sub{ display:block; font-size:11.5px; color:var(--ent-ink-soft); margin-top:2px; font-weight:400; }
+.ent-disease-btn .ent-btn-sub{ display:block; font-size:13px; color:var(--ent-ink-soft); margin-top:2px; font-weight:400; }
 .ent-disease-btn .ent-btn-main{ font-weight:600; }
 
 /* ---------- Disease detail ---------- */
@@ -307,18 +307,18 @@ body{
 }
 .ent-bottombar-btn span{ font-size:11px; font-weight:600; }
 .ent-bottombar-btn:active{ opacity:0.6; }
-.ent-detail-title{ font-size:18px; font-weight:700; font-family:Georgia,"Times New Roman",serif; color:var(--ent-teal-deep); margin-bottom:2px; }
-.ent-detail-sub{ font-size:12.5px; color:var(--ent-ink-soft); margin-bottom:18px; }
+.ent-detail-title{ font-size:21px; font-weight:700; line-height:1.25; font-family:Georgia,"Times New Roman",serif; color:var(--ent-teal-deep); margin-bottom:2px; }
+.ent-detail-sub{ font-size:13.5px; color:var(--ent-ink-soft); margin-bottom:18px; }
 .ent-detail-section{
   background:var(--ent-surface); border:1px solid var(--ent-line); border-radius:14px;
   padding:14px 16px; margin-bottom:12px;
 }
 .ent-detail-heading{
-  font-size:12.5px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;
+  font-size:14px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;
   color:var(--ent-teal); margin-bottom:8px;
 }
 .ent-detail-list{ margin:0; padding-left:18px; }
-.ent-detail-list li{ font-size:14px; line-height:1.6; color:var(--ent-ink); margin-bottom:4px; }
+.ent-detail-list li{ font-size:16.5px; line-height:1.6; color:var(--ent-ink); margin-bottom:6px; }
 /* ---------- Comparison table (scrolls horizontally on its own, never breaks the page) ---------- */
 .ent-table-wrap{
   overflow-x:auto;
@@ -334,8 +334,8 @@ body{
 .ent-table th, .ent-table td{
   padding:8px 10px;
   border:1px solid var(--ent-line);
-  font-size:12.5px;
-  line-height:1.5;
+  font-size:14.5px;
+  line-height:1.55;
   text-align:left;
   vertical-align:top;
 }
@@ -358,7 +358,7 @@ body{
   50%{ box-shadow:0 0 0 4px var(--ent-amber); }
   100%{ box-shadow:0 0 0 2px var(--ent-amber); }
 }
-.ent-detail-text{ font-size:14px; line-height:1.65; color:var(--ent-ink); margin:0; }
+.ent-detail-text{ font-size:16.5px; line-height:1.6; color:var(--ent-ink); margin:0; }
 
 .ent-image-grid{
   display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:14px;
@@ -416,7 +416,7 @@ body{
 
 /* ---------- Treatment sub-headings (Conservative / Surgical) ---------- */
 .ent-sub-heading{
-  font-size:15px; font-weight:700; color:#10229c; margin:10px 0 6px;
+  font-size:17px; font-weight:700; color:#10229c; margin:10px 0 6px;
 }
 .ent-sub-heading:first-child{ margin-top:0; }
 
@@ -429,7 +429,7 @@ body{
   display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;
 }
 .ent-practical-heading{
-  font-size:12.5px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;
+  font-size:14px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase;
   color:var(--ent-teal-deep);
 }
 
@@ -442,23 +442,23 @@ body{
 }
 .ent-copy-btn.ent-copied{ background:var(--ent-teal); }
 .ent-practical-text{
-  font-size:13.5px; line-height:1.7; color:var(--ent-ink); white-space:pre-wrap;
+  font-size:16px; line-height:1.6; color:var(--ent-ink); white-space:pre-wrap;
   font-family:inherit; margin:0;
 }
 
 /* ---------- Editable "My Notes" textarea ---------- */
 .ent-notes-textarea{
   width:100%; min-height:210px; border:1px solid var(--ent-line); border-radius:10px;
-  background:var(--ent-surface); padding:10px 12px; font-size:14px; line-height:1.6;
+  background:var(--ent-surface); padding:10px 12px; font-size:16px; line-height:1.6;
   color:var(--ent-ink); font-family:inherit; resize:vertical;
 }
 
 .ent-notes-textarea::placeholder{ color:#B7C2C0; }
 
-.ent-notes-hint{ font-size:11px; color:var(--ent-ink-soft); margin-top:6px; }
+.ent-notes-hint{ font-size:12px; color:var(--ent-ink-soft); margin-top:6px; }
 .ent-detail-placeholder{
   margin-top:16px; background:var(--ent-surface); border:1px dashed var(--ent-line); border-radius:14px;
-  padding:24px; font-size:14px; color:var(--ent-ink-soft); text-align:center; line-height:1.6;
+  padding:24px; font-size:16px; color:var(--ent-ink-soft); text-align:center; line-height:1.6;
 }
 
 .ent-footer{ text-align:center; padding:18px; font-size:11.5px; color:#A6B4B1; }
@@ -494,22 +494,23 @@ body{
   border-radius: 12px;
   padding: 12px 14px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-  font-size: 13.5px;
+  font-size: 15.5px;
+  line-height: 1.55;
   z-index: 999;
   display: none;
 }
 
 .ent-mcq-card{background:#fff;border:1px solid #d6e4e2;border-radius:14px;padding:14px;margin-bottom:14px}
-.ent-mcq-stem{font-weight:700;color:#16504C;margin-bottom:10px}
+.ent-mcq-stem{font-size:16.5px;line-height:1.5;font-weight:700;color:#16504C;margin-bottom:10px}
 .ent-mcq-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #eef3f2}
-.ent-mcq-opt-text{flex:1}
+.ent-mcq-opt-text{flex:1;font-size:16px;line-height:1.55}
 .ent-mcq-btns{display:flex;gap:6px}
 .ent-mcq-btn{width:38px;height:34px;border-radius:8px;border:1px solid #16504C;background:#fff;color:#16504C;font-weight:700}
-.ent-mcq-sba-opt{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:10px;border:1px solid #cfdedc;background:#fff;color:#222}
+.ent-mcq-sba-opt{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:10px;border:1px solid #cfdedc;background:#fff;color:#222;font-size:16px;line-height:1.5}
 .ent-mcq-correct{background:#2e9d5b !important;border-color:#2e9d5b !important;color:#fff !important}
 .ent-mcq-wrong{background:#d64545 !important;border-color:#d64545 !important;color:#fff !important}
-.ent-mcq-score{margin-top:10px;font-weight:700;color:#16504C}
-.ent-mcq-expl{margin-top:8px;padding:10px;background:#eef6f5;border-radius:10px;font-size:14px}
+.ent-mcq-score{margin-top:10px;font-weight:700;color:#16504C;font-size:16px}
+.ent-mcq-expl{margin-top:8px;padding:10px;background:#eef6f5;border-radius:10px;font-size:16px;line-height:1.6}
 
 .ent-mcq-reset{margin-top:10px;padding:6px 14px;border-radius:8px;border:1px solid #16504C;background:#fff;color:#16504C;font-weight:600;font-size:13px}
 .ent-mcq-reset-all{display:block;margin:0 0 12px auto;padding:7px 16px;border-radius:8px;border:none;background:#16504C;color:#fff;font-weight:600;font-size:13px}
@@ -517,10 +518,10 @@ body{
 .ent-ospe-card{background:#fff;border:1px solid #d6e4e2;border-radius:14px;padding:14px;margin-bottom:16px}
 .ent-ospe-q{padding:10px 0;border-top:1px solid #eef3f2}
 .ent-ospe-q:first-of-type{border-top:none}
-.ent-ospe-q-text{font-weight:600;color:#16504C;margin-bottom:8px}
+.ent-ospe-q-text{font-size:16.5px;line-height:1.55;font-weight:600;color:#16504C;margin-bottom:8px}
 .ent-ospe-marks{float:right;font-size:12px;font-weight:700;background:#eef6f5;color:#16504C;border-radius:10px;padding:2px 8px}
 .ent-ospe-ans-btn{padding:6px 14px;border-radius:8px;border:1px solid #16504C;background:#fff;color:#16504C;font-weight:600;font-size:13px}
-.ent-ospe-ans{margin-top:8px;padding:10px;background:#eef6f5;border-radius:10px;font-size:14px}
+.ent-ospe-ans{margin-top:8px;padding:10px;background:#eef6f5;border-radius:10px;font-size:16px;line-height:1.6}
 .ent-ospe-all-btn{display:block;margin:0 0 12px auto;padding:7px 16px;border-radius:8px;border:none;background:#16504C;color:#fff;font-weight:600;font-size:13px}
 
 .ent-ospe-scenario{
@@ -529,7 +530,7 @@ body{
   border-left: 4px solid #0d9488;
   background: rgba(13,148,136,0.08);
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   font-style: italic;
 }
