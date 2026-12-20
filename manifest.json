@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "My ENT",
+  "short_name": "My ENT",
+  "description": "Educational ENT reference app covering Ear, Nose, Throat, and Neck diseases, operations, MCQs, and OSPE stations for MBBS students.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#16504C",
+  "background_color": "#F5F8F7",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/fevicon.jpg",
+      "sizes": "1200x1200",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

@@ -19,6 +19,19 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get('/manifest.json', (req, res) => {
+  res.type('application/manifest+json');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'manifest.json'));
+});
+
+app.get('/sw.js', (req, res) => {
+  res.type('application/javascript');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.sendFile(path.join(__dirname, 'sw.js'));
+});
+
 app.use(express.static(__dirname, { dotfiles: 'ignore' }));
 
 app.get('/', (req, res) => {

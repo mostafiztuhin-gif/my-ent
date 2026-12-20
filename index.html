@@ -7,6 +7,15 @@
 <meta name="description" content="Educational ENT reference app covering Ear, Nose, Throat, and Neck diseases, operations, MCQs, and OSPE stations for MBBS students.">
 <meta property="og:title" content="My ENT">
 <meta property="og:description" content="Educational ENT reference app covering Ear, Nose, Throat, and Neck diseases, operations, MCQs, and OSPE stations for MBBS students.">
+<meta name="theme-color" content="#16504C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My ENT">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/jpeg" href="/fevicon.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -173,5 +182,14 @@
 <script src="disease/mcq_data.js"></script>
 <script src="disease/ospe_data.js"></script>
 <script src="script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function (err) {
+        console.error('Service worker registration failed:', err);
+      });
+    });
+  }
+</script>
 </body>
 </html>
