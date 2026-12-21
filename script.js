@@ -1288,10 +1288,115 @@ function entScrollContent(where){
   scroller.scrollTo({ top: top, behavior: 'smooth' });
 }
 
+/* ---------------- FLOATING INSTALL APP PROMPT ---------------- */
+let entInstallDeferredPrompt = null;
+const ENT_INSTALL_DISMISSED_KEY = 'entInstallDismissed';
+
+function entIsStandaloneMode(){
+  return (
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true
+  );
+}
+
+function entIsIosDevice(){
+  const ua = (window.navigator.userAgent || '').toLowerCase();
+  return /iphone|ipad|ipod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+}
+
+function entIsInstallDismissed(){
+  try{
+    return sessionStorage.getItem(ENT_INSTALL_DISMISSED_KEY) === '1';
+  }catch(e){
+    return false;
+  }
+}
+
+function entSetInstallBannerVisible(show){
+  const banner = document.getElementById('entInstallBanner');
+  if(!banner) return;
+  banner.classList.toggle('ent-show', !!show);
+}
+
+function entToggleIosInstallPopup(show){
+  const popup = document.getElementById('entIosInstallPopup');
+  if(!popup) return;
+  popup.classList.toggle('ent-show', !!show);
+}
+
+function entDismissInstallBanner(event){
+  if(event) event.stopPropagation();
+  try{
+    sessionStorage.setItem(ENT_INSTALL_DISMISSED_KEY, '1');
+  }catch(e){}
+  entSetInstallBannerVisible(false);
+}
+
+async function entHandleInstallClick(){
+  if(entInstallDeferredPrompt){
+    const promptEvent = entInstallDeferredPrompt;
+    entInstallDeferredPrompt = null;
+    try{
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if(choice && choice.outcome === 'accepted'){
+        entSetInstallBannerVisible(false);
+      } else {
+        entSetInstallBannerVisible(false);
+      }
+    }catch(e){
+      entSetInstallBannerVisible(false);
+    }
+    return;
+  }
+  if(entIsIosDevice() && !entIsStandaloneMode()){
+    entToggleIosInstallPopup(true);
+  }
+}
+
+function entInitInstallPrompt(){
+  if(entIsStandaloneMode()){
+    entSetInstallBannerVisible(false);
+    return;
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    entInstallDeferredPrompt = e;
+    if(!entIsStandaloneMode() && !entIsInstallDismissed()){
+      entSetInstallBannerVisible(true);
+    }
+  });
+
+  window.addEventListener('appinstalled', function(){
+    entInstallDeferredPrompt = null;
+    entSetInstallBannerVisible(false);
+    entToggleIosInstallPopup(false);
+  });
+
+  if(window.matchMedia){
+    const mq = window.matchMedia('(display-mode: standalone)');
+    const onModeChange = function(ev){
+      if(ev.matches){
+        entInstallDeferredPrompt = null;
+        entSetInstallBannerVisible(false);
+        entToggleIosInstallPopup(false);
+      }
+    };
+    if(mq.addEventListener) mq.addEventListener('change', onModeChange);
+    else if(mq.addListener) mq.addListener(onModeChange);
+  }
+
+  if(entIsIosDevice() && !entIsInstallDismissed()){
+    entSetInstallBannerVisible(true);
+  }
+}
+
 /* ---------------- INIT ---------------- */
 function entInit(){
   entRenderCatGrid();
   entCheckContinueButton();
+  entInitInstallPrompt();
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', entInit);

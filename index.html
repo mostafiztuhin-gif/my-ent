@@ -196,6 +196,29 @@
   </div>
 
 </div>
+
+<!-- ===== FLOATING INSTALL APP BUTTON ===== -->
+<div class="ent-install-float" id="entInstallBanner" role="region" aria-label="Install My ENT app">
+  <button type="button" class="ent-install-float-btn" id="entInstallAction" onclick="entHandleInstallClick()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Install App</span>
+  </button>
+  <button type="button" class="ent-install-float-dismiss" id="entInstallDismiss" onclick="entDismissInstallBanner(event)" aria-label="Dismiss install prompt" title="Dismiss">✕</button>
+</div>
+
+<!-- ===== iOS SAFARI INSTALL GUIDE POPUP ===== -->
+<div class="ent-ios-install-overlay" id="entIosInstallPopup" onclick="if(event.target===this) entToggleIosInstallPopup(false)">
+  <div class="ent-ios-install-card" role="dialog" aria-modal="true" aria-labelledby="entIosInstallTitle">
+    <div class="ent-ios-install-title" id="entIosInstallTitle">Install My ENT on iPhone / iPad</div>
+    <p class="ent-ios-install-text">
+      Tap the <strong>Share</strong> icon
+      <svg class="ent-ios-share-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      in Safari, then select <strong>"Add to Home Screen"</strong>.
+    </p>
+    <button type="button" class="ent-ios-install-close" onclick="entToggleIosInstallPopup(false)">Got it</button>
+  </div>
+</div>
+
 <script src="disease/ear_data.js"></script>
 <script src="disease/nose_data.js"></script>
 <script src="disease/throat_data.js"></script>
