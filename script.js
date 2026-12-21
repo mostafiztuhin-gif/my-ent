@@ -1200,6 +1200,52 @@ function entToggleInfo(show){
   else{ overlay.classList.remove('ent-show'); }
 }
 
+/* ---------------- CHECK FOR UPDATES (preserves localStorage & indexedDB) ---------------- */
+function entShowToast(message){
+  let toast = document.getElementById('entToast');
+  if(!toast){
+    toast = document.createElement('div');
+    toast.id = 'entToast';
+    toast.className = 'ent-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  requestAnimationFrame(() => toast.classList.add('ent-show'));
+}
+
+async function entCheckForUpdates(){
+  const btn = document.getElementById('entUpdateBtn');
+  if(btn && btn.disabled) return;
+  if(btn){
+    btn.disabled = true;
+    btn.classList.add('ent-spinning');
+  }
+
+  entShowToast('Updating app to the latest version...');
+
+  try{
+    if('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations){
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.allSettled(regs.map(r => r.unregister()));
+    }
+  }catch(e){}
+
+  try{
+    if('caches' in window && window.caches && caches.keys){
+      const keys = await caches.keys();
+      await Promise.allSettled(keys.map(k => caches.delete(k)));
+    }
+  }catch(e){}
+
+  setTimeout(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('_updated', String(Date.now()));
+    window.location.replace(url.toString());
+  }, 700);
+}
+
 /* ---------------- RESUME LAST READ PAGE ---------------- */
 function entContinueLastRead(){
   try{
