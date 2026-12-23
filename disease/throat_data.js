@@ -27,6 +27,323 @@ var entDiseaseContent = window.entDiseaseContent || {};
 Object.assign(entDiseaseContent, {
 // disease content//
 
+"Pharyngitis": {
+disease:"Pharyngitis",
+images: [
+{ src: "images/ph1.jpg", caption: "Acute pharyngitis" },
+{ src: "images/ph2.jpg", caption: "Chronic granular pharyngitis" }
+],
+extraImages: [
+{ section: "Anatomy", position: "before", src: "images/ph3.jpg", caption:"Parts of Pharynx" },
+{ section: "Anatomy", position: "after", src: "images/ph4.jpg", caption:"Waldeyer's ring" },
+{ section: "Classification", position: "after", src: "images/ph5.jpg", caption:"Keratosis Pharyngis" },
+{ section: "Complications", position: "before", src: "images/quin.jpg", caption:"Peritonsillar abscess (quinsy)" },
+],
+definition:"<b>Pharyngitis</b> is an acute or chronic inflammation of the mucous membrane, submucosa, and lymphoid structures of the <b>pharynx</b> (most commonly the oropharynx), typically presenting with <b>sore throat</b> and <b>odynophagia</b>.<br>Synonyms:::🔹<b>Sore throat</b><br>🔹<b>Acute pharyngotonsillitis</b> (when tonsils are concurrently involved)",
+epidemiology:[
+  "<b>70–90%</b> of acute pharyngitis cases in both adults and children are <b>viral</b> in origin.",
+  "<b>Group A Beta-Haemolytic Streptococcus (GABHS / <i>Streptococcus pyogenes</i>)</b> accounts for <b>15–30%</b> of cases in children (peak age 5–15 years) and only <b>5–15%</b> in adults.",
+  "Incidence peaks during <b>late winter and early spring</b>, spreading primarily via respiratory droplets and close contact.",
+  "Chronic pharyngitis is predominantly seen in middle-aged adults exposed to persistent environmental irritants, smoking, or laryngopharyngeal reflux (LPR).",
+  "Incubation period of GABHS pharyngitis is about 2–5 days. "
+],
+anatomy:[
+  "Pharynx Divisions::: 🔹 <b>Nasopharynx</b> (behind nasal cavity), <b>Oropharynx</b> (behind oral cavity; commonest site), and <b>Hypopharynx / Laryngopharynx</b>.",
+  "Waldeyer's Ring::: 🔹 Subepithelial lymphoid tissue ring at oropharyngeal isthmus comprising the <b>adenoids</b>, <b>tubal tonsils</b>, <b>palatine tonsils</b>, <b>lingual tonsils</b>, and <b>lateral pharyngeal bands</b>.<br>🔹 Acts as the first line of mucosal immune defence against inhaled and ingested pathogens.",
+  "Mucosal Lining::: 🔹 Oropharynx is lined by <b>non-keratinized stratified squamous epithelium</b>, which resists mechanical friction from swallowing.<br>🔹 Rich sensory innervation via the <b>glossopharyngeal nerve (CN IX)</b> explains referred otalgia via Jacobson's nerve."
+],
+classification:[
+  "By Duration::: 🔹 <b>Acute Pharyngitis:</b> Sudden onset lasting < 1–2 weeks (mostly infectious).<br>🔹 <b>Chronic Pharyngitis:</b> Persistent inflammation > 3 months (mostly non-infectious/irritative).",
+  "By Aetiology (Acute)::: 🔹 <b>Viral</b> (70–90%),<br>🔹 <b>Bacterial</b> (10–30%, predominantly GABHS),<br>🔹 <b>Fungal</b> (<i>Candida albicans</i> — immunocompromised/steroid inhaler users),<br>🔹 <b>Non-infectious</b> (trauma, thermal/chemical burns, allergy).",
+  "Morphological Types of Chronic Pharyngitis::: 🔹 <b>Chronic Catarrhal (Simple) Pharyngitis:</b> Mild congestion and mucosal thickening.<br>🔹 <b>Chronic Hypertrophic (Granular) Pharyngitis:</b> Hyperplasia of subepithelial lymphoid follicles on the posterior pharyngeal wall (<b>'granular pharyngitis'</b>) and hypertrophied lateral pharyngeal bands.<br>🔹 <b>Chronic Atrophic Pharyngitis:</b> Thin, dry mucosa with loss of glands.",
+  "Brief Definitions — Acute Types:::",
+  "Viral Pharyngitis:: The commonest type. Mild sore throat with cough, coryza and hoarseness. Self-limiting in about a week. No antibiotic is needed.",
+  "Acute Streptococcal (GABHS) Pharyngitis:: Sudden sore throat with fever, tonsillopharyngeal erythema or exudate and tender anterior cervical nodes, usually in children aged 5–15 years. Needs an antibiotic to prevent rheumatic fever.",
+  "Scarlet Fever:: GABHS pharyngitis with erythrogenic toxin, giving a fine sandpaper rash, strawberry tongue and circumoral pallor.",
+  "Pharyngoconjunctival Fever:: Adenovirus infection with fever, pharyngitis and conjunctivitis; spreads in swimming pools and schools.",
+  "Herpangina:: Coxsackie A virus infection in children (summer and autumn) with small vesicles and ulcers on the soft palate, anterior pillars and uvula.",
+  "Infectious Mononucleosis Pharyngitis:: EBV infection with exudative pharyngotonsillitis, posterior cervical nodes, splenomegaly and atypical lymphocytes.",
+  "Diphtheritic Pharyngitis:: <i>Corynebacterium diphtheriae</i> infection with a grey, adherent membrane that bleeds on removal, bull neck and toxaemia.",
+  "Vincent's Angina (Acute Ulcerative Membranous Pharyngitis):: <i>Fusobacterium</i> and <i>Borrelia vincentii</i> infection with painful ulcers and a pseudomembrane on one tonsil or the gums, with foul breath.",
+  "Candidal Pharyngitis (Oropharyngeal Candidiasis):: White curd-like patches that can be wiped off, in immunocompromised patients and steroid inhaler users.",
+  "Gonococcal Pharyngitis:: <i>Neisseria gonorrhoeae</i> infection from oro-genital contact; often silent or mild.",
+  "Acute Non-infectious Pharyngitis:: Caused by hot food, chemicals, trauma, allergy or irritant gases.",
+  "Brief Definitions — Chronic Types:::",
+  "Chronic Catarrhal Pharyngitis:: Persistent congestion and excess mucus of the pharyngeal mucosa without significant thickening.",
+  "Chronic Hypertrophic (Granular) Pharyngitis:: Enlargement of lymphoid follicles on the posterior pharyngeal wall, seen as red nodules ('granules').",
+  "Lateral Pharyngitis:: Hypertrophy of the lateral pharyngeal bands behind the posterior pillars, often after tonsillectomy or chronic infection.",
+  "Chronic Atrophic Pharyngitis (Pharyngitis Sicca):: Thin, dry, glazed mucosa with crusts; usually follows atrophic rhinitis or long-standing mouth breathing.",
+  "Chronic Specific Pharyngitis:: Pharyngeal involvement in tuberculosis, syphilis or leprosy.",
+  "Keratosis Pharyngis::It is a benign condition characterized by horny excrescences on the surface of tonsils, pharyngeal wall or lingual tonsils.They appear as white or yellowish dots. These  excrescences are the result of hypertrophy and keratinization of epithelium. They are firmly adherent and cannot  be wiped off . There is no accompanying inflammation nor any constitutional symptoms and thus  can be easily differentiated from acute follicular tonsillitis.<br>The disease may show spontaneous regression and  may not require any specific treatment except for reassurance to the patient."
+],
+table: {
+  title: "Viral Pharyngitis vs Bacterial (GABHS) Pharyngitis",
+  headers: ["Feature", "Viral Pharyngitis", "Bacterial (GABHS) Pharyngitis"],
+  rows: [
+    ["Incidence", "70–90% of all cases", "15–30% in children; 5–15% in adults"],
+    ["Onset & Fever", "Gradual onset; low-grade or absent fever", "Sudden onset; high fever (>38°C)"],
+    ["Associated Symptoms", "Cough, coryza, hoarseness, conjunctivitis", "Absence of cough; headache, abdominal pain/vomiting in children"],
+    ["Oropharynx", "Diffuse mild erythema; vesicles/ulcers (Coxsackie/HSV)", "Beefy-red pharynx, tonsillar exudates, palatal petechiae"],
+    ["Lymph Nodes", "Absent or mild non-tender nodes", "Tender, enlarged anterior cervical (jugulodigastric) nodes"],
+    ["Treatment", "Symptomatic only (no antibiotics)", "10-day Penicillin / Amoxicillin course + symptomatic care"]
+  ]
+},
+table1: {
+  title: "Chronic Hypertrophic (Granular) vs Atrophic Pharyngitis",
+  headers: ["Feature", "Hypertrophic (Granular)", "Atrophic (Pharyngitis Sicca)"],
+  rows: [
+    ["Mucosa", "Thick, congested, red granules on the posterior wall", "Thin, dry, pale and glazed"],
+    ["Lateral bands", "Hypertrophied", "Not hypertrophied"],
+    ["Main symptom", "Hawking, foreign body sensation, morning cough", "Dryness of throat, crusts, cough"],
+    ["Association", "Chronic sinusitis, post-nasal drip, smoking, voice abuse", "Atrophic rhinitis, mouth breathing"],
+    ["Treatment", "Remove the cause; gargles; cautery of granules only if troublesome", "Humidification, saline, glycerine; treat atrophic rhinitis"]
+  ]
+},
+causes:[
+  "Infectious (Acute)::: Viral and bacterial pathogens transmitted via respiratory droplets.",
+  "Non-Infectious / Chronic Causes:: 🔹<b>Persistent upper airway infection:</b> Chronic sinusitis with post-nasal drip (PND), chronic tonsillitis, dental sepsis.<br>🔹<b>Mouth breathing:</b> Nasal obstruction (DNS, polyps, adenoid hypertrophy) causing mucosal drying.<br>🔹<b>Environmental irritants:</b> Cigarette smoking, tobacco chewing, industrial dust, fumes, dry air.<br>🔹<b>Reflux disease:</b> Laryngopharyngeal reflux (LPR) / GERD.<br>🔹<b>Voice abuse:</b> Teachers, singers, hawkers."
+],
+factors:[
+  "Predisposing / Risk Factors::: 🔹 Exposure to cold, dry air and seasonal weather changes,<br>🔹 Poor oral hygiene and malnutrition.<br>🔹 Immunosuppression (HIV, diabetes, chemotherapy, prolonged inhaled or systemic steroids),"
+],
+organisms:[
+  "Viral Pathogens (Commonest)::: 🔹<b>Rhinovirus</b> (single commonest cause overall),<br>🔹<b>Adenovirus</b> (causes pharyngoconjunctival fever),<br>🔹<b>Coronavirus</b> (including SARS-CoV-2),<br>🔹<b>Influenza A & B</b> and <b>Parainfluenza viruses</b>,<br>🔹<b>Epstein-Barr Virus (EBV)</b> (infectious mononucleosis),<br>🔹<b>Coxsackievirus A</b> (herpangina, hand-foot-and-mouth disease),<br>🔹<b>Herpes Simplex Virus (HSV-1)</b>.",
+  "Bacterial Pathogens::: 🔹<b><i>Streptococcus pyogenes</i> (Group A Beta-Haemolytic Streptococcus — GABHS)</b> — commonest bacterial cause,<br>🔹Group C and G Streptococci,<br>🔹<i>Corynebacterium diphtheriae</i> (diphtheritic pharyngitis),<br>🔹<i>Arcanobacterium haemolyticum</i> (scarlatiniform rash in adolescents),<br>🔹<i>Mycoplasma pneumoniae</i> and <i>Chlamydophila pneumoniae</i>,<br>🔹<i>Neisseria gonorrhoeae</i> (oro-genital contact),<br>🔹<i>Fusobacterium necrophorum</i> (associated with Lemierre's syndrome),<br>🔹<i>Borrelia vincentii</i> + <i>Fusobacterium</i> (Vincent's angina).",
+  "Fungal::: 🔹<b><i>Candida albicans</i></b> (oropharyngeal candidiasis)."
+],
+pathology:[
+  "Primary Pathogenesis::: Direct mucosal invasion by viruses/bacteria or toxin-mediated epithelial injury triggers local vasodilation and immune cell recruitment.",
+  "Pathogen adherence to pharyngeal epithelium (e.g., M-protein and lipoteichoic acid in GABHS)",
+  "FLOW_ARROW",
+  "Release of inflammatory mediators (bradykinin, prostaglandins, cytokines)",
+  "FLOW_ARROW",
+  "Mucosal hyperaemia, oedema, and sensory nerve ending irritation (sore throat)",
+  "FLOW_ARROW",
+  "Polymorphonuclear leukocyte infiltration and fibrinous exudate formation (in bacterial cases)",
+  "FLOW_ARROW",
+  "Reactive lymphoid hyperplasia of Waldeyer's ring and anterior cervical lymphadenitis",
+  "Chronic Pathology::: Persistent irritation leads to mucosal hypertrophy, hypersecretion of seromucinous glands, and hypertrophy of subepithelial lymphoid nodules on the posterior pharyngeal wall.",
+  "Post-streptococcal Sequelae::: Antibodies to the streptococcal M protein cross-react with heart, joint and brain tissue (acute rheumatic fever), and immune complexes damage the glomeruli (post-streptococcal glomerulonephritis)."
+],
+symptoms:[
+  "<b>Sore throat</b> (scratchiness, dryness, or raw sensation), which is the cardinal symptom.",
+  "<b>Odynophagia</b> (painful swallowing) and mild dysphagia.",
+  "<b>Fever, chills, and malaise</b> (typically high-grade >38°C in bacterial pharyngitis).",
+  "<b>Referred otalgia</b> (via glossopharyngeal nerve).",
+  "Viral prodrome (suggests viral aetiology): <b>coryza (rhinorrhoea), cough, hoarseness, conjunctivitis, or diarrhoea</b>.",
+  "Chronic pharyngitis: Constant <b>hawking</b> (clearing throat), foreign body sensation (globus), and morning dry throat."
+],
+signs:[
+  "Oropharyngeal Examination:::",
+  "<b>Pharyngeal erythema</b> (fiery red posterior pharyngeal wall and pillars) and mucosal oedema.",
+  "<b>Tonsillar enlargement and exudates</b> (yellowish-white patchy or confluent exudates).",
+  "<b>Palatal petechiae</b> ('doughnut lesions' on soft palate — highly suggestive of GABHS).",
+  "<b>Uvular oedema</b> and erythema.",
+  "<b>Granular appearance:</b> Reddish lymphoid nodules on the posterior pharyngeal wall with hypertrophied lateral pharyngeal bands (in chronic granular pharyngitis).",
+ "<b>Scarlatiniform rash</b> (sandpaper-like rash) and <b>strawberry tongue</b> in Scarlet fever (erythrogenic toxin of GABHS).",
+  "Neck Examination:::",
+  "<b>Tender, enlarged anterior cervical (jugulodigastric) lymph nodes</b>. (Posterior cervical lymphadenopathy + hepatosplenomegaly suggests EBV)."
+],
+investigations:[
+  "Clinical Scoring (Modified Centor / McIsaac Score)::: Used to estimate probability of GABHS and guide testing/antibiotics:<br>🔹 Age 3–14 yrs (+1), 15–44 yrs (0), ≥45 yrs (-1)<br>🔹 Absence of cough (+1)<br>🔹 Tender anterior cervical lymphadenopathy (+1)<br>🔹 Tonsillar swelling or exudate (+1)<br>🔹 Temperature >38°C (+1)<br>🔹 <b>Interpretation:</b> Score ≤1 (no test/antibiotic); Score 2–3 (perform RADT/culture); Score ≥4 (high probability; test or consider empiric antibiotic).",
+  "FeverPAIN Score (UK, NICE)::: One point each for <b>F</b>ever in the last 24 hours, <b>P</b>urulence, <b>A</b>ttending within 3 days, <b>I</b>nflamed tonsils, and <b>N</b>o cough or coryza. Score 0–1: no antibiotic; 2–3: consider delayed prescription; 4–5: consider immediate antibiotic.",
+  "Rapid Antigen Detection Test (RADT)::: Detects GABHS cell wall carbohydrate antigen within minutes; <b>specificity >95%</b>, sensitivity ~80–85%.",
+  "Throat Swab Culture::: <b>Gold standard</b> for confirming GABHS (90–95% sensitivity). Recommended in children/adolescents if RADT is negative.",
+  "Blood Tests::: 🔹 <b>CBC:</b> Neutrophilic leukocytosis in bacterial infection; atypical lymphocytosis (>10%) in EBV.<br>🔹 <b>Monospot test / EBV serology:</b> If infectious mononucleosis is suspected.<br>🔹 <b>ASO titre:</b> Useful retrospectively for post-streptococcal sequelae, <b>not</b> for acute diagnosis.",
+  "Specific Tests (When Indicated)::: <b>Albert stain / culture on Loeffler's serum</b> slope (if <b>diphtheria</b> suspected); flexible <b>nasopharyngolaryngoscopy</b> (in chronic pharyngitis to rule out LPR or malignancy).",
+  "Do Not Test When::: <b>Clear viral features</b> (cough, rhinorrhoea, hoarseness, oral ulcers) are present."
+],
+treatment:{
+conservative:[
+  "Goals of treatment::: 🔹Relieve pain and fever, <br>🔹Eradicate GABHS (when confirmed) to prevent acute rheumatic fever and suppurative complications, <br>🔹Avoid unnecessary antibiotic resistance.",
+  "General and symptomatic care (all patients):::",
+  "Rest, plenty of fluids and a soft diet.",
+  "Warm saline gargles and medicated lozenges or benzydamine gargle for local relief.",
+  "Paracetamol or ibuprofen for pain and fever.",
+  "Avoid aspirin in children::: Risk of Reye's syndrome.",
+  "Corticosteroids::: Not recommended routinely in GABHS pharyngitis.",
+  "Viral pharyngitis:::",
+  "Symptomatic treatment only. <b>No antibiotics.</b>",
+  "Bacterial (GABHS) pharyngitis — when to give antibiotics:::",
+  "Give antibiotics only when GABHS is <b>confirmed</b> by RADT or culture (IDSA, CDC) or the score is high (Centor 3–4, FeverPAIN 4–5; NICE).",
+  "Antibiotic of choice::: 🔹<b>Penicillin V:</b> Children 250 mg two or three times daily; adolescents and adults 250 mg four times daily or 500 mg twice daily, for <b>10 days</b>.<br>🔹<b>Amoxicillin:</b> 50 mg/kg once daily (maximum 1,000 mg) or 25 mg/kg twice daily for <b>10 days</b>.<br>🔹<b>Benzathine penicillin G:</b> Single IM dose (600,000 U if below 27 kg; 1,200,000 U if 27 kg or more), useful when compliance is doubtful.",
+  "Why 10 days::: To eradicate GABHS and prevent acute rheumatic fever. (NICE UK allows 5–10 days of penicillin V.)",
+  "Penicillin allergy (non-severe)::: First-generation cephalosporin, e.g. cephalexin or cefadroxil for 10 days.",
+  "Severe penicillin allergy::: 🔹Clindamycin for 10 days,<br>🔹Azithromycin for 5 days,<br>🔹Clarithromycin for 10 days.",
+  "Specific Types:::",
+  "Candidal pharyngitis:: Nystatin suspension or fluconazole; treat the cause (rinse mouth after steroid inhaler).",
+  "Diphtheria:: Isolation, diphtheria antitoxin and penicillin or erythromycin; watch the airway.",
+  "Vincent's angina:: Penicillin with metronidazole, oral hygiene and mouthwash.",
+  "Infectious mononucleosis:: Supportive care. Avoid ampicillin and amoxicillin (rash); steroids only for airway obstruction.",
+  "Gonococcal pharyngitis:: Ceftriaxone as per current guidelines and treat contacts.",
+  "Herpangina:: Supportive treatment (fluids, analgesics).",
+  "Chronic pharyngitis:::",
+  "Treat the cause::: 🔹Chronic sinusitis, chronic tonsillitis and dental sepsis,<br>🔹Nasal obstruction (mouth breathing),<br>🔹Reflux (PPI and lifestyle advice),<br>🔹Allergic rhinitis.",
+  "Avoid irritants::: Stop smoking<br> Tobacco chewing<br>  Alcohol<br> Spicy food<br> Dry or dusty air.",
+  "Local measures::: Warm saline gargles or Iodine gargles<br> Steam inhalation.",
+  "Voice rest and voice training for voice abusers.",
+  "Atrophic type::: Humidification, saline, glycerine and treatment of atrophic rhinitis."
+],
+surgical:[
+"According to cause:::",
+"Tonsillectomy:: For recurrent GABHS pharyngotonsillitis meeting the <b>Paradise criteria</b> (AAO-HNS 2019): 🔹At least 7 episodes in the past year, <br>🔹At least 5 episodes per year for 2 years, or <br>🔹At least 3 episodes per year for 3 years,<br>with a documented sore throat plus fever, tonsillar exudate, tender cervical nodes or a positive GABHS test.<br>🔹Adenoidectomy<br> 🔹Septoplasty<br>🔹Polypectomy <br> 🔹Sinus surgery to relieve mouth breathing and post-nasal drip<br>🔹Incision and drainage of peritonsillar or parapharyngeal abscess.",
+  "Chronic granular pharyngitis::: Cautery of troublesome granules (chemical, electro- or cryocautery) is rarely needed."
+]
+},
+advice:[
+  "Complete the full antibiotic course (usually 10 days for GABHS) even when symptoms improve.",
+  "Take plenty of fluids, rest and soft food.",
+  "Do not share utensils, cups or towels; cover the mouth when coughing.",
+  "Wash hands often. Replace the toothbrush after treatment.",
+  "Quit smoking and avoid tobacco, alcohol and irritants.",
+],
+complications:[
+  "Suppurative Complications::: 🔹Peritonsillar abscess (quinsy),<br>🔹Parapharyngeal and retropharyngeal abscess,<br>🔹Suppurative cervical lymphadenitis,<br>🔹Otitis media, sinusitis and mastoiditis",
+  "Non-suppurative Complications (GABHS)::: 🔹<b>Acute rheumatic fever</b> (about 2–3 weeks after infection),<br>🔹<b>Post-streptococcal glomerulonephritis</b> (about 1–2 weeks after infection),<br>🔹Scarlet fever, reactive arthritis.",
+  "Other::: Airway obstruction in diphtheria and infectious mononucleosis; toxic complications of diphtheria (myocarditis, neuropathy)."
+],
+differentialDiagnosis:[
+  "Acute tonsillitis and acute pharyngotonsillitis.",
+  "Infectious mononucleosis.",
+  "Diphtheria.",
+  "Vincent's angina.",
+  "Herpangina and hand-foot-and-mouth disease.",
+  "Oropharyngeal candidiasis.",
+  "Peritonsillar abscess (trismus, uvular deviation).",
+  "Epiglottitis and supraglottitis (severe pain, drooling, stridor).",
+  "Agranulocytosis and leukaemia (ulcerative necrotic pharyngitis).",
+  "Acute HIV infection.",
+  "Laryngopharyngeal reflux and pharyngeal malignancy (for chronic symptoms)."
+],
+prognosis:[
+  "Viral pharyngitis is self-limiting and usually settles within about a week.",
+  "GABHS pharyngitis improves within 1–2 days of antibiotics, and treatment reduces the risk of rheumatic fever and suppurative complications.",
+  "Chronic pharyngitis improves only when the cause is removed, and recurrence is common if irritants continue."
+],
+vivaQuestions:[
+  "1. What is pharyngitis?",
+  "2. What are the types of acute pharyngitis? Define each briefly.",
+  "3. What are the types of chronic pharyngitis?",
+  "4. What is the commonest cause of acute pharyngitis?",
+  "5. What is the commonest bacterial cause of acute pharyngitis?",
+  "6. What are the Centor criteria and how are they used?",
+  "7. How do you confirm GABHS pharyngitis?",
+  "8. What is the antibiotic of choice for GABHS pharyngitis and for how long?",
+  "9. Why is a 10-day course of penicillin given?",
+  "10. What is the treatment in a patient allergic to penicillin?",
+  "11. What are the complications of GABHS pharyngitis?",
+  "12. What are palatal petechiae and what do they suggest?",
+  "13. What is herpangina?",
+  "14. What are the features of diphtheritic pharyngitis?",
+  "15. What is Vincent's angina?",
+  "16. What is chronic granular pharyngitis and how is it treated?",
+  "17. What are lateral pharyngeal bands?",
+  "18. What is pharyngitis sicca?",
+  "19. What are the indications of tonsillectomy in recurrent sore throat?",
+  "20. Why should aspirin be avoided in children with a sore throat?"
+],
+// Pharyngitis
+seq: [
+`A 9-year-old boy presents with sudden severe sore throat, fever of 39°C, headache and vomiting for 2 days. He has no cough or running nose. On examination, the tonsils are enlarged with whitish exudate and there are tender enlarged jugulodigastric lymph nodes.
+a) What is your diagnosis?
+b) What are the causative organisms?
+c) Write down the investigations.
+d) Write down the management and complications.`,
+
+`A 45-year-old male smoker, a teacher, complains of constant throat clearing, a foreign body sensation and dry throat in the morning for 8 months. On examination, there are red granules on the posterior pharyngeal wall.
+a) What is your diagnosis?
+b) Write down the causes.
+c) Write down the differential diagnosis.
+d) Write down the management.`
+],
+
+saq: [
+`Centor criteria:
+a) Name the criteria.
+b) How do you interpret the score?
+c) What is the role of the rapid antigen test?`,
+
+`Acute streptococcal pharyngitis:
+a) Mention the antibiotic of choice and the duration.
+b) Mention 2 non-suppurative complications.
+c) Mention 2 suppurative complications.`,
+
+`Chronic pharyngitis:
+a) Mention 3 types.
+b) Mention 3 causes.
+c) Mention 3 measures of treatment.`
+],
+
+mcq: [
+  {
+    q: "Acute pharyngitis",
+    options: [
+      { text: "Most cases are viral", answer: true },
+      { text: "GABHS is the commonest bacterial cause", answer: true },
+      { text: "Palatal petechiae suggest GABHS", answer: true },
+      { text: "Cough and coryza favour a bacterial cause", answer: false },
+      { text: "Antibiotics are routinely given for all sore throats", answer: false }
+    ],
+    explanation: "Acute pharyngitis:: Cough, coryza, hoarseness and oral ulcers suggest a viral cause, and antibiotics are not needed. Antibiotics are given when GABHS is confirmed or the score is high."
+  },
+  {
+    q: "Group A streptococcal pharyngitis",
+    options: [
+      { text: "Penicillin V or amoxicillin for 10 days is the first-line treatment", answer: true },
+      { text: "ASO titre is used for the acute diagnosis", answer: false },
+      { text: "Rapid antigen detection test has high specificity", answer: true },
+      { text: "Acute rheumatic fever can follow it", answer: true },
+      { text: "Aspirin is advised in children for fever", answer: false }
+    ],
+    explanation: "GABHS:: ASO titre is useful only retrospectively. Aspirin is avoided in children because of Reye's syndrome."
+  },
+  {
+    q: "Types of pharyngitis",
+    options: [
+      { text: "Herpangina is caused by Coxsackie A virus", answer: true },
+      { text: "Pharyngoconjunctival fever is caused by adenovirus", answer: true },
+      { text: "Diphtheria produces a grey adherent membrane that bleeds on removal", answer: true },
+      { text: "Vincent's angina is caused by Fusobacterium and Borrelia vincentii", answer: true },
+      { text: "Chronic granular pharyngitis is caused by atrophy of lymphoid follicles", answer: false }
+    ],
+    explanation: "Chronic granular pharyngitis:: is caused by hypertrophy (enlargement) of the subepithelial lymphoid follicles, not atrophy."
+  }
+],
+
+sba: [
+  {
+    q: "The commonest single cause of acute pharyngitis is",
+    options: ["Group A Streptococcus", "Rhinovirus", "Candida albicans", "Corynebacterium diphtheriae"],
+    answer: 1,
+    explanation: "Answer:: B. Rhinovirus<br>Viruses cause 70–90% of acute pharyngitis, and rhinovirus is the commonest."
+  },
+  {
+    q: "The antibiotic of choice for confirmed GABHS pharyngitis is",
+    options: ["Ciprofloxacin", "Penicillin V or amoxicillin for 10 days", "Metronidazole", "Gentamicin"],
+    answer: 1,
+    explanation: "Answer:: B. Penicillin V or amoxicillin for 10 days<br>This eradicates GABHS and prevents acute rheumatic fever."
+  },
+  {
+    q: "Sandpaper-like rash with strawberry tongue after a sore throat is seen in",
+    options: ["Herpangina", "Scarlet fever", "Diphtheria", "Infectious mononucleosis"],
+    answer: 1,
+    explanation: "Answer:: B. Scarlet fever<br>It is caused by the erythrogenic toxin of GABHS."
+  },
+  {
+    q: "Vesicles and ulcers on the soft palate and anterior pillars in a child in summer are seen in",
+    options: ["Herpangina", "Vincent's angina", "Candidiasis", "Gonococcal pharyngitis"],
+    answer: 0,
+    explanation: "Answer:: A. Herpangina<br>It is caused by Coxsackie A virus and is self-limiting."
+  },
+  {
+    q: "Chronic hypertrophic (granular) pharyngitis is due to",
+    options: ["Atrophy of mucous glands", "Hypertrophy of subepithelial lymphoid follicles", "Fungal infection", "Fibrosis of the constrictor muscles"],
+    answer: 1,
+    explanation: "Answer:: B. Hypertrophy of subepithelial lymphoid follicles<br>Red granules are seen on the posterior pharyngeal wall, with hypertrophied lateral bands."
+  }
+],
+},
+
 "Anatomy of oesphagus":{
 disease:"Anatomy of oesphagus",
 images: [
