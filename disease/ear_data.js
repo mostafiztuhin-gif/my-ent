@@ -1208,16 +1208,15 @@ Advice:
 
 "Hearing Impairment": {
   disease: "Hearing Impairment",
-  images: [
-    { src: "images/hi1.jpg", caption: "Audiogram: conductive vs sensorineural hearing loss" },
-    { src: "images/hi2.jpg", caption: "Tuning fork tests" },
-    { src: "images/hi3.jpg", caption: "Tympanogram types" },
-    { src: "images/hi4.jpg", caption: "ABR waveform (waves I–V)" },
-  ],
   extraImages: [
-    { section: "Anatomy", position: "after", src: "images/hi5.jpg", caption: "Auditory pathway" },
-    { section: "Investigations", position: "after", src: "images/hi6.jpg", caption: "Pure tone audiogram symbols" },
-  ],
+{ section: "Epidemiology", position: "after", src: "images/aud.jpg", caption:"Auditory Pathway" },
+{ section: "Classification", position: "before", src: "images/abr.jpg",caption:"ABR waveform (waves I–V)" },
+{ section: "Anatomy/physiology", position: "after", src: "images/corti.jpg", caption:"Organ of Corti" },
+{ section: "Causes", position: "before", src: "images/pres.jpg", caption:"Presbycusis in PTA" },
+{ section: "Causes", position: "after", src: "images/nihl.jpg", caption:"Noise induced Hearing loss in PTA" },
+{ section: "Investigations", position: "before", src: "images/tft.jpg", caption:"Tuning Fork Test" },
+{ section: "Investigations", position: "after", src: "images/pta.jpg", caption:"Pure Tone Audiogram" },
+],
   definition: [
     "Hearing Loss (Hearing Impairment)::: Reduced ability to hear sounds. Clinically, a hearing threshold poorer than <b>20 dB HL</b> is hearing loss. <b>Disabling</b> hearing loss means a loss of more than <b>35 dB</b> in the better ear (WHO).",
     "Deafness::: Profound hearing loss with very little or no useful hearing. <b>Hard of hearing</b> means mild to severe hearing loss.",
@@ -1268,7 +1267,7 @@ Advice:
   causes: [
     "Conductive Hearing Loss::: 🔹Wax, foreign body, otitis externa,<br>🔹Otitis media (acute, with effusion, chronic suppurative),<br>🔹Tympanic membrane perforation, tympanosclerosis, cholesteatoma,<br>🔹Otosclerosis, ossicular discontinuity,<br>🔹Eustachian tube dysfunction,<br>🔹Congenital atresia of the canal.",
     "Congenital Sensorineural::: 🔹Genetic (the commonest cause),<br>🔹Intrauterine infections (TORCH), prematurity, hypoxia, kernicterus.",
-    "Acquired Sensorineural::: 🔹Presbycusis (age-related),<br>🔹Noise exposure,<br>🔹Ototoxic drugs: aminoglycosides, cisplatin, loop diuretics, salicylates,<br>🔹Infections: meningitis, mumps, measles,<br>🔹Meniere's disease,<br>🔹Head injury, sudden sensorineural hearing loss,<br>🔹Vestibular schwannoma (retrocochlear), diabetes, autoimmune disease.",
+    "Acquired Sensorineural::: 🔹Presbycusis (age-related),<br>🔹Noise induced hearing loss due to noise exposure,<br>🔹Ototoxic drugs: aminoglycosides, cisplatin, loop diuretics, salicylates,<br>🔹Infections: meningitis, mumps, measles,<br>🔹Meniere's disease,<br>🔹Head injury, sudden sensorineural hearing loss,<br>🔹Vestibular schwannoma (retrocochlear), diabetes, autoimmune disease.",
   ],
   pathology: [
     "Conductive Loss::: Sound is blocked before it reaches the cochlea. The cochlea and nerve are normal, so bone conduction is normal.",
@@ -1459,7 +1458,6 @@ c) What is the acoustic reflex?`,
     },
   ]
 },
-
 
 "Hearing Tests": {
   disease: "Hearing Tests",
