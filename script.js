@@ -1246,6 +1246,67 @@ async function entCheckForUpdates(){
   }, 700);
 }
 
+/* ---------------- AUTOMATIC SERVICE WORKER UPDATE POP-UP ---------------- */
+const ENT_UPDATE_LATER_KEY = 'entUpdateLaterDismissed';
+
+function entShowUpdateAvailableModal(){
+  try{
+    if(sessionStorage.getItem(ENT_UPDATE_LATER_KEY) === '1') return;
+  }catch(e){}
+  const overlay = document.getElementById('entUpdateAvailableOverlay');
+  if(overlay) overlay.classList.add('ent-show');
+}
+
+function entDismissUpdateModal(){
+  try{
+    sessionStorage.setItem(ENT_UPDATE_LATER_KEY, '1');
+  }catch(e){}
+  const overlay = document.getElementById('entUpdateAvailableOverlay');
+  if(overlay) overlay.classList.remove('ent-show');
+}
+
+function entApplyUpdateNow(){
+  const nowBtn = document.getElementById('entUpdateNowBtn');
+  if(nowBtn){
+    nowBtn.disabled = true;
+    nowBtn.textContent = 'Updating...';
+  }
+  const overlay = document.getElementById('entUpdateAvailableOverlay');
+  if(overlay) overlay.classList.remove('ent-show');
+  try{
+    sessionStorage.removeItem(ENT_UPDATE_LATER_KEY);
+  }catch(e){}
+  entCheckForUpdates();
+}
+
+function entRegisterServiceWorker(){
+  if(!('serviceWorker' in navigator)) return;
+
+  navigator.serviceWorker.register('/sw.js').then((registration) => {
+    if(registration.waiting && navigator.serviceWorker.controller){
+      entShowUpdateAvailableModal();
+    }
+
+    registration.addEventListener('updatefound', () => {
+      const newWorker = registration.installing;
+      if(!newWorker) return;
+      newWorker.addEventListener('statechange', () => {
+        if(newWorker.state === 'installed' && navigator.serviceWorker.controller){
+          entShowUpdateAvailableModal();
+        }
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if(document.visibilityState === 'visible'){
+        registration.update().catch(() => {});
+      }
+    });
+  }).catch((err) => {
+    console.error('Service worker registration failed:', err);
+  });
+}
+
 /* ---------------- RESUME LAST READ PAGE ---------------- */
 function entContinueLastRead(){
   try{
@@ -1397,6 +1458,10 @@ function entInit(){
   entRenderCatGrid();
   entCheckContinueButton();
   entInitInstallPrompt();
+  const urlEl = document.getElementById('entLiveAppUrl');
+  if(urlEl){
+    urlEl.textContent = window.location.origin;
+  }
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', entInit);

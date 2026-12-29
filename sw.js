@@ -1,4 +1,4 @@
-const CORE_CACHE = 'my-ent-core-v1';
+const CORE_CACHE = 'my-ent-core-v2';
 const IMAGE_CACHE = 'my-ent-images-v1';
 
 const CORE_ASSETS = [
@@ -220,9 +220,14 @@ self.addEventListener('install', (event) => {
       const coreCache = await caches.open(CORE_CACHE);
       await coreCache.addAll(CORE_ASSETS);
       await precacheResilient(IMAGE_CACHE, IMAGE_ASSETS, 6);
-      await self.skipWaiting();
     })()
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
