@@ -1461,7 +1461,14 @@ c) What is the acoustic reflex?`,
 
 "Hearing Tests": {
   disease: "Hearing Tests",
-investigations: [
+images: [
+{ src: "images/tft.jpg", caption:"Tuning Fork Test" },
+],
+extraImages: [
+{ section: "Investigations", position: "before", src: "images/pta.jpg", caption:"Pure Tone Audiogram" },
+{ section: "Investigations", position: "after", src: "images/abr.jpg",caption:"ABR waveform (waves I–V)" },
+],
+  investigations: [
 "HEARING TESTS::: A. Clinical (Subjective) Tests:",
 "Principle::: <b>Subjective hearing tests</b> require the patient's active response to sound stimuli. Subjective tests assess functional hearing and are useful for estimating the type, degree and pattern of hearing loss. Whenever possible, test each ear separately, starting with the better ear. Mask the non-test ear when required to prevent it from responding to the stimulus.",
 "1. Nail Friction (Finger Rub) Test::: <b>Procedure:</b> The patient closes the eyes. The non-test ear is masked. The examiner rubs the fingers or nails together at a fixed distance from the test ear and asks the patient to identify the sound. The result may be compared with the examiner's own hearing.<br><b>Interpretation:</b> 🔹<b>Heard:</b> Suggests the ability to detect the sound at that distance.<br>🔹<b>Not heard:</b> Suggests possible hearing impairment, particularly at higher frequencies.<br>🔹<b>Clinical significance:</b> A crude bedside screening test only. It is not standardized or quantitative and cannot determine the type or degree of hearing loss.",
