@@ -832,50 +832,65 @@ body{
   background: #d2e7e4;
 }
 
-/* ---------- Automatic Update Available modal ---------- */
-.ent-update-overlay{
-  display: none;
+/* ---------- Automatic App Update Centered Modal ---------- */
+.ent-update-banner{
   position: fixed;
   inset: 0;
-  z-index: 2200;
-  background: rgba(15, 30, 28, 0.5);
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
-.ent-update-overlay.ent-show{
-  display: flex;
+.ent-update-banner.ent-show{
+  opacity: 1;
+  pointer-events: auto;
 }
-.ent-update-card{
+.ent-update-modal-card{
   width: 100%;
-  max-width: 360px;
-  background: var(--ent-surface);
-  border-top: 4px solid #283593;
+  max-width: 340px;
+  background: #FFFFFF;
   border-radius: 16px;
-  padding: 22px 20px 18px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.26);
   text-align: center;
   color: var(--ent-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  animation: entPopIn 0.2s ease;
+  transform: scale(0.94);
+  transition: transform 0.2s ease;
 }
-@keyframes entPopIn{
-  from{ transform: scale(0.94); opacity: 0; }
-  to{ transform: scale(1); opacity: 1; }
+.ent-update-banner.ent-show .ent-update-modal-card{
+  transform: scale(1);
 }
-.ent-update-title{
-  font-size: 18px;
+.ent-update-badge{
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #e6f4f1;
+  color: #134e4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ent-update-modal-title{
+  font-size: 19px;
   font-weight: 700;
-  color: var(--ent-teal-deep);
+  color: #134e4a;
   margin-bottom: 8px;
+  line-height: 1.3;
 }
-.ent-update-msg{
-  margin: 0 0 18px;
-  font-size: 15px;
+.ent-update-modal-desc{
+  margin: 0 0 20px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--ent-ink-soft);
 }
-.ent-update-actions{
+.ent-update-banner-actions{
   display: flex;
   gap: 10px;
 }
@@ -889,19 +904,20 @@ body{
   font-weight: 600;
   cursor: pointer;
   border: none;
+  white-space: nowrap;
   transition: opacity 0.15s ease, background 0.15s ease;
 }
 .ent-update-secondary{
   background: var(--ent-teal-tint);
-  color: var(--ent-teal-deep);
+  color: #134e4a;
 }
 .ent-update-secondary:active{
   background: #d2e7e4;
 }
 .ent-update-primary{
-  background: linear-gradient(155deg, var(--ent-teal) 0%, var(--ent-teal-deep) 100%);
+  background: #134e4a;
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(22, 80, 76, 0.25);
+  box-shadow: 0 4px 12px rgba(19, 78, 74, 0.28);
 }
 .ent-update-primary:active{
   opacity: 0.9;

@@ -238,13 +238,16 @@
   </div>
 </div>
 
-<!-- ===== NEW UPDATE AVAILABLE MODAL ===== -->
-<div class="ent-update-overlay" id="entUpdateAvailableOverlay" role="dialog" aria-modal="true" aria-labelledby="entUpdateModalTitle">
-  <div class="ent-update-card">
-    <div class="ent-update-title" id="entUpdateModalTitle">✨ New Update Available</div>
-    <p class="ent-update-msg">A newer version of My ENT is ready. Update now to get the latest improvements.</p>
-    <div class="ent-update-actions">
-      <button type="button" class="ent-update-secondary" onclick="entDismissUpdateModal()">Later</button>
+<!-- ===== AUTOMATIC APP UPDATE MODAL ===== -->
+<div class="ent-update-banner" id="entUpdateBanner" role="dialog" aria-modal="true" aria-labelledby="entUpdateModalTitle">
+  <div class="ent-update-modal-card">
+    <div class="ent-update-badge" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    </div>
+    <div class="ent-update-modal-title" id="entUpdateModalTitle">New Update Available</div>
+    <p class="ent-update-modal-desc">A new update is available for My ENT. Refresh now to get the latest medical content and features.</p>
+    <div class="ent-update-banner-actions">
+      <button type="button" class="ent-update-secondary" onclick="entDismissUpdateBanner()">Later</button>
       <button type="button" class="ent-update-primary" id="entUpdateNowBtn" onclick="entApplyUpdateNow()">Update Now</button>
     </div>
   </div>

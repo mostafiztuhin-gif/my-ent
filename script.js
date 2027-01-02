@@ -1246,65 +1246,152 @@ async function entCheckForUpdates(){
   }, 700);
 }
 
-/* ---------------- AUTOMATIC SERVICE WORKER UPDATE POP-UP ---------------- */
+/* ---------------- UNIFIED AUTOMATIC APP UPDATE SYSTEM ---------------- */
 const ENT_UPDATE_LATER_KEY = 'entUpdateLaterDismissed';
+const ENT_HTML_SIG_KEY = 'entHtmlSignature';
+let entSwRegistration = null;
+let entPendingHtmlSignature = null;
+let entUpdateCheckTimer = null;
 
-function entShowUpdateAvailableModal(){
+function entComputeSignature(str){
+  // FNV-1a 32-bit hash combined with length for a fast, deterministic signature
+  let hash = 0x811c9dc5;
+  for(let i = 0; i < str.length; i++){
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16) + ':' + str.length;
+}
+
+function entShowUpdateBanner(){
   try{
     if(sessionStorage.getItem(ENT_UPDATE_LATER_KEY) === '1') return;
   }catch(e){}
-  const overlay = document.getElementById('entUpdateAvailableOverlay');
-  if(overlay) overlay.classList.add('ent-show');
+  const banner = document.getElementById('entUpdateBanner');
+  if(!banner || banner.classList.contains('ent-show')) return;
+  banner.classList.add('ent-show');
 }
 
-function entDismissUpdateModal(){
+function entDismissUpdateBanner(){
   try{
     sessionStorage.setItem(ENT_UPDATE_LATER_KEY, '1');
   }catch(e){}
-  const overlay = document.getElementById('entUpdateAvailableOverlay');
-  if(overlay) overlay.classList.remove('ent-show');
+  const banner = document.getElementById('entUpdateBanner');
+  if(banner) banner.classList.remove('ent-show');
 }
 
-function entApplyUpdateNow(){
+async function entApplyUpdateNow(){
   const nowBtn = document.getElementById('entUpdateNowBtn');
   if(nowBtn){
+    if(nowBtn.disabled) return;
     nowBtn.disabled = true;
     nowBtn.textContent = 'Updating...';
   }
-  const overlay = document.getElementById('entUpdateAvailableOverlay');
-  if(overlay) overlay.classList.remove('ent-show');
+
+  entShowToast('Updating app to the latest version...');
+
+  // Save the newly detected HTML signature without touching any user notes or preferences
   try{
     sessionStorage.removeItem(ENT_UPDATE_LATER_KEY);
+    if(entPendingHtmlSignature){
+      localStorage.setItem(ENT_HTML_SIG_KEY, entPendingHtmlSignature);
+    }
   }catch(e){}
-  entCheckForUpdates();
+
+  // Clear old Cache Storage entries
+  try{
+    if('caches' in window && window.caches && caches.keys){
+      const keys = await caches.keys();
+      await Promise.allSettled(keys.map(k => caches.delete(k)));
+    }
+  }catch(e){}
+
+  // Ask any waiting Service Worker to activate immediately via SKIP_WAITING
+  let waitingWorker = entSwRegistration && entSwRegistration.waiting ? entSwRegistration.waiting : null;
+  if(!waitingWorker && 'serviceWorker' in navigator && navigator.serviceWorker.getRegistration){
+    try{
+      const reg = await navigator.serviceWorker.getRegistration();
+      if(reg && reg.waiting) waitingWorker = reg.waiting;
+    }catch(e){}
+  }
+
+  let reloaded = false;
+  const doReload = () => {
+    if(reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  };
+
+  if(waitingWorker && 'serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('controllerchange', doReload, { once: true });
+    try{
+      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    }catch(e){}
+    setTimeout(doReload, 600);
+  } else {
+    setTimeout(doReload, 350);
+  }
+}
+
+async function entCheckLiveHtmlUpdate(){
+  if(typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  try{
+    const res = await fetch('/index.html?t=' + Date.now(), { cache: 'no-store' });
+    if(!res.ok) return;
+    const htmlText = await res.text();
+    const newSig = entComputeSignature(htmlText);
+    const savedSig = localStorage.getItem(ENT_HTML_SIG_KEY);
+
+    if(!savedSig){
+      // First visit: record baseline signature silently without showing banner
+      localStorage.setItem(ENT_HTML_SIG_KEY, newSig);
+      return;
+    }
+
+    if(newSig !== savedSig){
+      entPendingHtmlSignature = newSig;
+      entShowUpdateBanner();
+    }
+  }catch(e){
+    // Offline or transient network error — ignore silently
+  }
 }
 
 function entRegisterServiceWorker(){
-  if(!('serviceWorker' in navigator)) return;
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js').then((registration) => {
+      entSwRegistration = registration;
 
-  navigator.serviceWorker.register('/sw.js').then((registration) => {
-    if(registration.waiting && navigator.serviceWorker.controller){
-      entShowUpdateAvailableModal();
-    }
+      // Always check for a newer Service Worker on page load
+      registration.update().catch(() => {});
 
-    registration.addEventListener('updatefound', () => {
-      const newWorker = registration.installing;
-      if(!newWorker) return;
-      newWorker.addEventListener('statechange', () => {
-        if(newWorker.state === 'installed' && navigator.serviceWorker.controller){
-          entShowUpdateAvailableModal();
+      if(registration.waiting && navigator.serviceWorker.controller){
+        entShowUpdateBanner();
+      }
+
+      registration.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+        if(!newWorker) return;
+        newWorker.addEventListener('statechange', () => {
+          if(newWorker.state === 'installed' && navigator.serviceWorker.controller){
+            entShowUpdateBanner();
+          }
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if(document.visibilityState === 'visible'){
+          registration.update().catch(() => {});
         }
       });
+    }).catch((err) => {
+      console.error('Service worker registration failed:', err);
     });
+  }
 
-    document.addEventListener('visibilitychange', () => {
-      if(document.visibilityState === 'visible'){
-        registration.update().catch(() => {});
-      }
-    });
-  }).catch((err) => {
-    console.error('Service worker registration failed:', err);
-  });
+  // Schedule live index.html content signature check 2 seconds after load
+  if(entUpdateCheckTimer) clearTimeout(entUpdateCheckTimer);
+  entUpdateCheckTimer = setTimeout(entCheckLiveHtmlUpdate, 2000);
 }
 
 /* ---------------- RESUME LAST READ PAGE ---------------- */

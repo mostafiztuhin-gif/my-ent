@@ -1,4 +1,4 @@
-const CORE_CACHE = 'my-ent-core-v2';
+const CORE_CACHE = 'my-ent-core-v3';
 const IMAGE_CACHE = 'my-ent-images-v1';
 
 const CORE_ASSETS = [
@@ -251,7 +251,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
+  // Bypass cache completely for explicit cache-busted update checks
+  if (req.cache === 'no-store' || url.searchParams.has('t')) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
+  // Network-First for HTML navigations (offline fallback to cached index.html)
+  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
     event.respondWith(
       (async () => {
         try {
@@ -270,6 +277,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Cache-First for images (disease photos, OSPE images, icons, logos)
   if (req.destination === 'image' || url.pathname.startsWith('/images/')) {
     event.respondWith(
       (async () => {
@@ -290,24 +298,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network-First for disease data, scripts, styles, and manifest (offline fallback to cache)
   event.respondWith(
     (async () => {
       const cache = await caches.open(CORE_CACHE);
-      const cached = await cache.match(req);
-      const networkPromise = fetch(req)
-        .then((networkRes) => {
-          if (networkRes.ok) {
-            cache.put(req, networkRes.clone());
-          }
-          return networkRes;
-        })
-        .catch(() => null);
-
-      if (cached) {
-        event.waitUntil(networkPromise);
-        return cached;
+      try {
+        const networkRes = await fetch(req);
+        if (networkRes.ok) {
+          cache.put(req, networkRes.clone());
+        }
+        return networkRes;
+      } catch (err) {
+        return (await cache.match(req)) || (await cache.match(url.pathname)) || Response.error();
       }
-      return (await networkPromise) || Response.error();
     })()
   );
 });
