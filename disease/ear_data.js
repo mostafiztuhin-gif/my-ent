@@ -2026,7 +2026,6 @@ sba: [
     "Dead ear (about 2%)"
     prognosis:[ "Prognosis::: about 90% of patients show good hearing improvement after stapedectomy.<br>Patient selection::: air conduction threshold ≥30 dB, air-bone gap ≥15 dB, Rinne negative at 256/512 Hz, speech discrimination ≥60%.<br>Contraindications to surgery::: only hearing ear, associated Ménière's disease, young children with recurrent eustachian tube dysfunction, high occupational noise/pressure exposure (divers, pilots, athletes), otitis externa or TM perforation (relative), pregnancy."
   ],
-  ],
   advice: [
     "Vertigo may occur for a few days after surgery — avoid sudden movements",
     "Do not lie on the operated ear or blow the nose; cough or sneeze with the mouth open",
