@@ -2032,7 +2032,6 @@ sba: [
     "Avoid heavy lifting for at least 2 weeks and keep water out of the ear for 2 months",
     "Hearing improves gradually — attend follow-up as advised"
   ],
-  notes: "",
   vivaQuestions: [
     "Define otosclerosis.",
     "What are the histological stages of otosclerosis?",
