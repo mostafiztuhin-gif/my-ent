@@ -1751,7 +1751,15 @@ c) What is Hennebert sign?`,
 
 "Balance tests": {
   disease: "Balance tests",
-investigations: [
+images: [
+{src: "images/ft.jpg", caption:"Fistula Test" },
+{ src: "images/cal1.jpg", caption:" Caloric reflex test " },
+],
+extraImages: [
+{ section: "Investigations", position: "before", src: "images/bal3.jpg", caption:"Dix hallpike Manoeuvre" },
+{ section: "Investigations", position: "after", src: "images/nys.jpg", caption:"Nystagmus" },
+],
+ investigations: [
 "BALANCE TESTS::: A. Clinical (Subjective / Bedside) Tests:",
 "Principle::: <b>Balance tests</b> assess the ability of the vestibular system, vision, proprioception and cerebellum to maintain posture and equilibrium. <b>Subjective tests</b> depend mainly on the patient's symptoms, sensation or ability to perform a task, whereas <b>objective tests</b> record eye movements, vestibular responses or postural sway using instruments. Clinical bedside tests are usually performed first, followed by specialized vestibular investigations when required.",
 "1. Romberg's Test::: <b>Principle:</b> Tests the ability to maintain balance when visual input is removed. It mainly assesses proprioceptive and vestibular contributions to postural control.<br><b>Procedure:</b> Ask the patient to stand upright with feet together and arms by the sides. First observe with eyes open, then ask the patient to close the eyes. Stand close to prevent falling.<br><b>Interpretation:</b><br> 🔹<b>Negative Romberg:</b> Maintains balance with eyes open and closed.<br>🔹<b>Positive Romberg:</b> Maintains balance with eyes open but shows marked swaying or falls when the eyes are closed. Suggests impaired proprioception or vestibular function.<br>🔹<b>Important:</b> A patient with cerebellar ataxia may be unsteady even with eyes open. Romberg's test alone cannot differentiate vestibular from sensory impairment.<br><b>Clinical significance:</b> Useful in evaluating vestibular dysfunction and sensory ataxia.",
