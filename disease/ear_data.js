@@ -1496,15 +1496,19 @@ extraImages: [
 "Balance Impairment": {
   disease: "Balance Impairment",
   images: [
-    { src: "images/bi1.jpg", caption: "Vestibular apparatus" },
-    { src: "images/bi2.jpg", caption: "Dix–Hallpike manoeuvre" },
-    { src: "images/bi3.jpg", caption: "Caloric test (COWS)" },
-    { src: "images/bi4.jpg", caption: "Epley's manoeuvre" },
-  ],
-  extraImages: [
-    { section: "Anatomy", position: "after", src: "images/bi5.jpg", caption: "Vestibulo-ocular reflex pathway" },
-    { section: "Investigations", position: "after", src: "images/bi6.jpg", caption: "Head impulse test" },
-  ],
+ { src: "images/ear2.jpg", caption: "Inner ear anatomy" },
+ { src: "images/ear3.jpg", caption: "Inner ear anatomy" },
+],
+ extraImages: [
+{ section: "Epidemiology", position: "before", src: "images/nys.jpg", caption:"Nystagmus" },
+{ section: "Epidemiology", position: "after", src: "images/bal.jpg", caption:"Vestibular Pathway" },
+{ section: "Classification", position: "before", src: "images/bal1.jpg",caption:"Utricular macula" },
+{ section: "Anatomy/physiology", position: "before", src: "images/ear5.jpg", caption:" Vestibular anatomy " },
+{ section: "Causes", position: "after", src: "images/bal3.jpg", caption:"Dix hallpike Manoeuvre" },
+{ section: "Sign", position: "before", src: "images/cal1.jpg", caption:" Caloric reflex test " },
+{ section: "Investigations", position: "before", src: "images/ft.jpg", caption:"Fistula Test" },
+{ section: "Investigations", position: "after", src: "images/fist.jpg”, caption:"Labyrinthine Fistula. " },
+],
   definition: [
     "Balance Impairment::: Disturbance of orientation and stability in space, due to disease of the vestibular system, the visual or proprioceptive input, or the brain.",
     "Vertigo::: A <b>false sensation of movement</b> (usually spinning) of the self or the surroundings.",
