@@ -1507,7 +1507,7 @@ extraImages: [
 { section: "Epidemiology", position: "before", src: "images/nys.jpg", caption:"Nystagmus" },
 { section: "Epidemiology", position: "after", src: "images/bal.jpg", caption:"Vestibular Pathway" },
 { section: "Classification", position: "before", src: "images/bal1.jpg",caption:"Utricular macula" },
-{ section: "Anatomy/physiology", position: "before", src: "images/ear5.jpg", caption:"Vestibular anatomy" },
+{ section: "Anatomy / physiology", position: "before", src: "images/ear5.jpg", caption:"Vestibular anatomy" },
 { section: "Causes", position: "after", src: "images/bal3.jpg", caption:"Dix hallpike Manoeuvre" },
 { section: "Signs", position: "before", src: "images/cal1.jpg", caption:"Caloric reflex test" },
 { section: "Investigations", position: "before", src: "images/ft.jpg", caption:"Fistula Test" },
@@ -1979,7 +1979,7 @@ sba: [
   imageCaption: "Otosclerosis",
   extraImages: [
   { section: "Investigations", position: "before", src: "images/swartz.jpg", caption: "Swartz sign" },
-  { section: "Treatment", position: "after", src: "images/steps.jpeg", caption: " stapedectomy" },
+  { section: "Treatment", position: "after", src: "images/steps.jpeg", caption: "Stapedectomy" },
   { section: "Treatment", position: "before", src: "images/car.jpg", caption: "Carhart's notch" }
 ],
   epidemiology: [
